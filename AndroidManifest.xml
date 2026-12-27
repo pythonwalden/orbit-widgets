@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="5" android:versionName="3.2">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="31"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <queries>
+        <package android:name="com.android.calendar"/>
+    </queries>
+    <application android:label="星轨面板" android:icon="@drawable/badge" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <activity android:name=".Orbit$Locate" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:exported="false" android:excludeFromRecents="true"/>
+        <receiver android:name=".Orbit" android:exported="false" android:label="星轨天气">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+        </receiver>
+        <receiver android:name=".Orbit$Info" android:exported="false" android:label="星轨状态">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/info"/>
+        </receiver>
+        <receiver android:name="android.appwidget.AppWidgetProvider" android:exported="false" android:label="星轨时钟">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/clock"/>
+        </receiver>
+        <receiver android:name=".Month" android:exported="false" android:label="星轨月历">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.intent.action.DATE_CHANGED"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/month"/>
+        </receiver>
+        <receiver android:name=".Wordmark" android:exported="false" android:label="透明铭牌">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mark"/>
+        </receiver>
+    </application>
+</manifest>

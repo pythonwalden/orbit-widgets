@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/grid" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/month" android:contentDescription="打开系统日历"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="17">
+            <FrameLayout android:id="@+id/back" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="23" android:contentDescription="上个月"/>
+            <FrameLayout android:id="@+id/today" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="54" android:contentDescription="回到本月"/>
+            <FrameLayout android:id="@+id/ahead" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="23" android:contentDescription="下个月"/>
+        </LinearLayout>
+        <FrameLayout android:id="@+id/launch" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="83" android:contentDescription="打开系统日历"/>
+    </LinearLayout>
+</FrameLayout>
